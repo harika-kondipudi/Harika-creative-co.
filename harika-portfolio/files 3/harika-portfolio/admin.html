@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Studio admin</title>
+<style>body{font:15px/1.5 sans-serif;background:#f4ecd9;color:#450a0e;max-width:720px;margin:auto;padding:20px}input,textarea,button{font:inherit;padding:8px;margin:4px 0;border:1px solid #450a0e;border-radius:8px}input:not([type=file]),textarea{width:100%;box-sizing:border-box}fieldset{margin:12px 0;border-color:#c9a98e}</style></head><body>
+<h1>Studio admin</h1><div id="login"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Log in</button></div>
+<div id="ed" hidden><div id="form"></div><button id="save">Save and publish</button> <button id="out">Log out</button></div><p id="msg" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="content.js"></script>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;let db,C;
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+const blank=k=>k==='projects'?{name:'New project',summary:'',tech:'',features:[],images:[],link:''}:'';
+function field(obj,k){const v=obj[k];
+if(Array.isArray(v)){const f=el('fieldset');f.append(el('legend',{textContent:k}));v.forEach((_,i)=>{f.append(field(v,i),el('button',{textContent:'Remove',onclick:()=>{v.splice(i,1);draw()}}))});f.append(el('button',{textContent:'Add to '+k,onclick:()=>{v.push(blank(k));draw()}}));return f}
+if(v&&typeof v==='object'){const f=el('fieldset');Object.keys(v).forEach(x=>f.append(field(v,x)));return f}
+const w=el('label',{textContent:typeof k==='number'?'':k});w.style.display='block';
+const t=el(String(v).length>60?'textarea':'input',{value:v,oninput:()=>obj[k]=t.value});w.append(t);
+const up=el('input',{type:'file',accept:'image/*,.pdf',onchange:async()=>{const file=up.files[0];if(!file)return;say('Uploading…');const path=Date.now()+'-'+file.name.replace(/[^\w.]/g,'_');const{error}=await db.storage.from('media').upload(path,file);if(error)return say(error.message);obj[k]=db.storage.from('media').getPublicUrl(path).data.publicUrl;draw();say('Uploaded. Press Save and publish.')}});
+w.append(up);return w}
+function draw(){$('form').replaceChildren(...Object.keys(C).map(k=>field(C,k)))}
+async function open(){const{data,error}=await db.from('site').select('data').eq('id',1).maybeSingle();if(error)return say(error.message);C={...structuredClone(DEFAULTS),...data?.data};$('login').hidden=true;$('ed').hidden=false;draw();say('')}
+if(!SB.url)say('Add your Supabase URL and key to config.js first.');else{db=supabase.createClient(SB.url,SB.key);db.auth.getSession().then(r=>r.data.session&&open())}
+$('in').onclick=async()=>{if(!db)return;const{error}=await db.auth.signInWithPassword({email:$('em').value,password:$('pw').value});error?say(error.message):open()};
+$('save').onclick=async()=>{const{error}=await db.from('site').upsert({id:1,data:C});say(error?error.message:'Published. Refresh your portfolio.')};
+$('out').onclick=async()=>{await db.auth.signOut();location.reload()};
+</script></body></html>
