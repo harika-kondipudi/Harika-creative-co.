@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harika Creative Co. | Portfolio</title>
+<meta name="claude:search" content="Portfolio of Harika Angel, web developer from Andhra Pradesh, India. Maroon and ivory editorial layout with an interactive mosaic portrait, two projects and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;1,700&family=Anton&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#450a0e;--i:#f4ecd9;--b:#e3d3b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 50px)}
+body{margin:0;background:var(--i);color:var(--m);font:16px/1.7 Manrope,sans-serif}
+a{color:inherit}nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--i);display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px 5vw;border-bottom:1px solid var(--b)}
+nav b{font:italic 700 1.05rem 'Bodoni Moda',serif;margin-right:auto}nav a{text-decoration:none;font-weight:600}
+section{min-height:90vh;padding:56px 5vw;position:relative;overflow:hidden}
+h1,h2,h3{font-family:'Bodoni Moda',serif;line-height:1.05;margin:0 0 .5em}h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+.dark{background:var(--m);color:var(--i)}
+#home{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-top:10px;padding-bottom:0}
+.big{grid-column:1/-1;font:400 25vw/1 Anton,sans-serif;text-align:center;margin:0;animation:up 1.2s both}
+.mq{position:absolute;left:0;top:17vw;white-space:nowrap;font:italic 700 9vw/1.2 'Bodoni Moda',serif;animation:mq 22s linear infinite;z-index:2;text-shadow:0 0 6px var(--i),0 0 2px var(--i);pointer-events:none}
+.role{font-size:clamp(1.6rem,4vw,3.4rem);line-height:1.1;padding-bottom:8vh;align-self:end}
+.ph{width:min(100%,460px);justify-self:end;border-radius:999px 999px 0 0;display:block;margin-top:-6vw;position:relative;animation:up 1.4s .2s both}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes up{from{opacity:0;transform:translateY(60px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.mos{position:relative;aspect-ratio:4/5;touch-action:pan-y}.mos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tiles{position:absolute;inset:0;display:grid;grid-template:repeat(12,1fr)/repeat(10,1fr)}
+.tiles i{outline:1px solid #450a0eaa;background:var(--m);opacity:0;transition:opacity .7s}.tiles i.on{opacity:1}.tiles i.hit{opacity:0;transition:opacity .1s}
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+button,.btn{font:600 .95rem Manrope,sans-serif;border:1px solid currentColor;border-radius:40px;padding:10px 20px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover,button[aria-pressed=true]{background:var(--i);color:var(--m)}#work button:hover,dialog button:hover,dialog .btn:hover{background:var(--m);color:var(--i)}
+.card{cursor:pointer;border:0;padding:0;border-radius:0;text-align:left}#work .card:hover{background:none;color:var(--m)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s,filter .6s}
+.pics span{overflow:hidden;display:block}.card:hover img,.card:focus-visible img{transform:scale(1.07)}
+.card h3{font-size:1.8rem;margin:16px 0 4px}
+dialog{width:min(900px,94vw);max-height:90vh;background:var(--i);color:var(--m);border:0;padding:24px}dialog::backdrop{background:#200305cc}
+.mail{font:italic 700 clamp(1.1rem,4.5vw,3rem) 'Bodoni Moda',serif;word-break:break-all}
+@media(max-width:760px){.two,#home{grid-template-columns:1fr}.ph{justify-self:center;margin-top:9vw;order:2}.role{padding:20px 0;order:3}.mq{top:27vw;font-size:13vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><b>Harika Creative Co.</b><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<section id="home">
+<h1 class="big">PORTFOLIO</h1>
+<div class="mq" aria-hidden="true">Harika Creative Co. ✦ Web Developer ✦ Harika Creative Co. ✦ Web Developer ✦ </div>
+<p class="role">Harika Angel<br><strong>Web Developer</strong></p>
+<img class="ph" src="images/hero.jpg" alt="Harika Angel in a maroon lace dress">
+</section>
+<section id="about" class="dark two"><div>
+<h2>About me</h2>
+<p>I’m Harika Angel, a web developer from Andhra Pradesh, India, with a passion for building thoughtful, visually engaging digital experiences.</p>
+<p>I love turning ideas into websites that feel effortless to use and memorable to explore. From clean layouts to the smallest interactive details, I believe good design should look beautiful while serving a real purpose.</p>
+<p>I’m constantly exploring new technologies, sharpening my skills and challenging myself through creative projects. I’m always open to working with ambitious people and businesses who value creativity, quality and attention to detail.</p>
+<p><strong>I don’t just want to build websites. I want to create digital experiences that leave an impression.</strong></p>
+<h3>Skills</h3><div class="skills"><button data-s="Structure: clear, meaningful page markup.">&lt;/&gt; HTML</button><button data-s="Style: layouts, typography and responsive design.">◈ CSS</button><button data-s="Behaviour: interactions that respond to people.">{ } JavaScript</button></div><p id="skill" aria-live="polite">Select a skill.</p>
+</div><div class="mos" id="mos"><img src="images/about.jpg" alt="Portrait of Harika Angel"><div class="tiles" id="tiles" aria-hidden="true"></div></div></section>
+<section id="work"><h2>My works</h2><div class="two" style="align-items:start">
+<button class="card" data-p="tulip"><div class="pics"><span><img src="images/tulip1.jpg" alt="Pink tulips in a vase"></span><span><img src="images/tulip2.jpg" alt="White tulip bouquet"></span></div><h3>The Tulip Bay</h3>Independent website project and portfolio case study.<br>View project</button>
+<button class="card" data-p="shop"><div class="pics"><span><img src="images/shirt1.jpg" alt="Styled T-shirt and cap display"></span><span><img src="images/shirt2.jpg" alt="Graphic T-shirt presentation"></span></div><h3>Harika Creative Co.</h3>A creative e-commerce website concept.<br>View project</button>
+</div></section>
+<section id="contact" class="dark"><h2>Let’s make something memorable.</h2>
+<p>Have an idea, a brand or a business that deserves a beautiful website? Tell me about it.</p>
+<p><a class="mail" href="mailto:harikakondipudi31@gmail.com">harikakondipudi31@gmail.com</a></p>
+<p><a class="btn" href="mailto:harikakondipudi31@gmail.com?subject=Project%20enquiry">Start a project</a> <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/harika-kondipudi-124264394/">LinkedIn</a> <a class="btn" target="_blank" rel="noopener" href="https://github.com/harika-kondipudi">GitHub</a></p>
+<p>Andhra Pradesh, India</p></section>
+<dialog id="dlg" aria-labelledby="pt"><button id="x">Close</button><h2 id="pt"></h2><p id="pd"></p><p><strong>Skills:</strong> HTML, CSS, JavaScript</p><div class="pics" id="pi"></div><p><a class="btn" id="pl" target="_blank" rel="noopener">Visit live website</a></p></dialog>
+<script>
+const P={tulip:['The Tulip Bay','An independent website project and portfolio case study, presented live as The Tulip Atelier.','tulip','https://the-tulip-bay.vercel.app'],shop:['Harika Creative Co.','An independent creative e-commerce-style website concept, created as a portfolio project.','shirt','https://harika-creative-co.vercel.app']};
+const $=i=>document.getElementById(i);
+document.querySelectorAll('[data-p]').forEach(c=>c.onclick=()=>{const[t,d,img,url]=P[c.dataset.p];$('pt').textContent=t;$('pd').textContent=d;$('pi').innerHTML=[1,2].map(n=>`<img src="images/${img}${n}.jpg" alt="${t} visual ${n}">`).join('');$('pl').href=url;$('dlg').showModal()});
+$('x').onclick=()=>$('dlg').close();
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('skill').textContent=b.dataset.s});
+const t=[];for(let r=0;r<12;r++)for(let c=0;c<10;c++){const i=document.createElement('i');const face=c>1&&c<7&&r>0&&r<6;if(!face&&(r*7+c*3+r*c)%5<2)i.className='on';$('tiles').append(i);t.push(i)}
+const reveal=e=>{const b=$('mos').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*10,y=(e.clientY-b.top)/b.height*12;t.forEach((el,n)=>el.classList.toggle('hit',Math.hypot(n%10+.5-x,(n/10|0)+.5-y)<1.8))};
+const clear=()=>t.forEach(el=>el.classList.remove('hit'));
+$('mos').onpointermove=$('mos').onpointerdown=reveal;$('mos').onpointerleave=$('mos').onpointercancel=clear;
+</script></body></html>
